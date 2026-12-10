@@ -114,8 +114,9 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:2rem 1rem 3rem
  <div id="fp"></div>
  <div>
   <blockquote id="fin" class="sp"></blockquote>
-  <div class="btns" style="justify-content:flex-start;margin:0"><button class="btn gold" id="sh">Partager ma candidature</button><a class="btn" id="ct">Me contacter</a></div>
+  <div class="btns" style="justify-content:flex-start;margin:0"><button class="btn gold" id="sh">Partager ma candidature</button><button class="btn" id="ct" type="button" aria-expanded="false" aria-controls="cd">Me contacter</button></div>
   <div class="soc" id="soc"></div>
+  <div id="cd" hidden style="margin-top:1.2rem;color:var(--mu)"></div>
  </div>
 </section>
 </main>
@@ -152,7 +153,8 @@ engagements:[
 ["Engagement","Je m’investirai pleinement et durablement au service de l’intérêt collectif."]],
 final:"Votez votre Zanzibar, votez votre Vice CACA : HADEN Fabrice.",
 email:"fabricehaden31@gmail.com",
-liens:{LinkedIn:"",Instagram:"",Facebook:"",WhatsApp:""},
+telephone:"72062442",
+liens:{LinkedIn:"",Instagram:"",Facebook:"",WhatsApp:"https://wa.me/22872062442"},
 photos:{hero:IMG,final:IMG} /* adresses de type data:image/jpeg;base64,… */
 };
 /* ═══ FIN DES DONNÉES ═══ */
@@ -178,8 +180,10 @@ $("#eg").innerHTML=C.engagements.map(([t,d])=>`<div class="en"><h3>${esc(t)}</h3
 $("#hp").innerHTML=slot("hero","Ajouter votre photo","par");$("#fp").innerHTML=slot("final","Ajouter votre photo","par");
 $("#ft").textContent="© "+new Date().getFullYear()+" "+C.nom+" — Candidat Vice CACA, équipe MIGA";
 const links=Object.entries(C.liens).filter(([,v])=>v);
-$("#soc").innerHTML=(C.email?`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`:"")+(links.length?links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(""):'<span class="note" style="margin:0">[Liens sociaux à renseigner]</span>');
-const ct=$("#ct");if(C.email)ct.href="mailto:"+C.email;else{ct.textContent="E-mail à renseigner";ct.setAttribute("aria-disabled","true")}
+$("#soc").innerHTML=(C.email?`<a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`:"")+(C.telephone?`<a href="tel:+228${esc(C.telephone)}">${esc(C.telephone)}</a>`:"")+(links.length?links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join(""):"");
+const ct=$("#ct"),cd=$("#cd");
+cd.innerHTML=(C.email?`<div><b>E-mail :</b> <a href="mailto:${esc(C.email)}">${esc(C.email)}</a></div>`:"")+(C.telephone?`<div><b>Téléphone :</b> <a href="tel:+228${esc(C.telephone)}">${esc(C.telephone)}</a></div>`:"");
+ct.addEventListener("click",()=>{const open=cd.hidden;cd.hidden=!open;ct.setAttribute("aria-expanded",open);ct.textContent=open?"Masquer les coordonnées":"Me contacter";});
 
 /* Photos */
 const S={hero:C.photos.hero,final:C.photos.final};
